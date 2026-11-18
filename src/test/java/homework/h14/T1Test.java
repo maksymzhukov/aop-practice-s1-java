@@ -1,6 +1,6 @@
 package homework.h14;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
@@ -9,31 +9,31 @@ class T1Test {
 
   @Test
   void firstExample() {
-    assertEquals("ca", solution.removeDuplicates("abbaca"));
+    assertThat(solution.removeDuplicates("abbaca")).isEqualTo("ca");
   }
 
   @Test
   void secondExample() {
-    assertEquals("ay", solution.removeDuplicates("azxxzy"));
+    assertThat(solution.removeDuplicates("azxxzy")).isEqualTo("ay");
   }
 
   @Test
   void noDuplicates() {
-    assertEquals("abc", solution.removeDuplicates("abc"));
+    assertThat(solution.removeDuplicates("abc")).isEqualTo("abc");
   }
 
   @Test
   void removesAllLetters() {
-    assertEquals("", solution.removeDuplicates("abba"));
+    assertThat(solution.removeDuplicates("abba")).isEqualTo("");
   }
 
   @Test
   void singleLetter() {
-    assertEquals("a", solution.removeDuplicates("a"));
+    assertThat(solution.removeDuplicates("a")).isEqualTo("a");
   }
 
   @Test
   void oddNumberOfSameLetters() {
-    assertEquals("a", solution.removeDuplicates("aaaaa"));
+    assertThat(solution.removeDuplicates("aaaaa")).isEqualTo("a");
   }
 }

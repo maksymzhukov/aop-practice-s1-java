@@ -1,6 +1,6 @@
 package homework.h15;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import homework.h15.T2.TreeNode;
 import org.junit.jupiter.api.Test;
@@ -20,7 +20,7 @@ class T2Test {
 
   @Test
   void firstExample() {
-    assertEquals(32, solution.rangeSumBST(createTree(), 7, 15));
+    assertThat(solution.rangeSumBST(createTree(), 7, 15)).isEqualTo(32);
   }
 
   @Test
@@ -29,33 +29,33 @@ class T2Test {
     root.left.left.left = new TreeNode(1);
     root.left.right.left = new TreeNode(6);
     root.right.left = new TreeNode(13);
-    assertEquals(23, solution.rangeSumBST(root, 6, 10));
+    assertThat(solution.rangeSumBST(root, 6, 10)).isEqualTo(23);
   }
 
   @Test
   void includesBothBoundaries() {
-    assertEquals(12, solution.rangeSumBST(createTree(), 5, 7));
+    assertThat(solution.rangeSumBST(createTree(), 5, 7)).isEqualTo(12);
   }
 
   @Test
   void sumsEntireTree() {
-    assertEquals(58, solution.rangeSumBST(createTree(), 1, 20));
+    assertThat(solution.rangeSumBST(createTree(), 1, 20)).isEqualTo(58);
   }
 
   @Test
   void noValuesInRange() {
-    assertEquals(0, solution.rangeSumBST(createTree(), 8, 9));
+    assertThat(solution.rangeSumBST(createTree(), 8, 9)).isEqualTo(0);
   }
 
   @Test
   void singleNodeInsideRange() {
     TreeNode root = new TreeNode(10);
-    assertEquals(10, solution.rangeSumBST(root, 10, 10));
+    assertThat(solution.rangeSumBST(root, 10, 10)).isEqualTo(10);
   }
 
   @Test
   void singleNodeOutsideRange() {
     TreeNode root = new TreeNode(10);
-    assertEquals(0, solution.rangeSumBST(root, 1, 9));
+    assertThat(solution.rangeSumBST(root, 1, 9)).isEqualTo(0);
   }
 }
